@@ -25,12 +25,14 @@ async function CaseFileContent({ id }: { id: string }) {
         orderBy: { totalScore: "desc" },
         include: {
           foundItem: { include: { reporter: { select: { id: true, name: true } } } },
+          attempts: { orderBy: { attemptNumber: "asc" } },
         },
       },
       foundMatches: {
         orderBy: { totalScore: "desc" },
         include: {
           lostItem: { include: { reporter: { select: { id: true, name: true } } } },
+          attempts: { orderBy: { attemptNumber: "asc" } },
         },
       },
     },
@@ -43,6 +45,27 @@ async function CaseFileContent({ id }: { id: string }) {
   // Strip hiddenDetails immediately before rendering
   const publicItem = toPublicItem(item);
 
+  const mapAttempts = (
+    attempts: Array<{
+      id: string;
+      attemptNumber: number;
+      questionsJson: string;
+      answersJson: string;
+      verdict: string;
+      confidence: number;
+      reasoning: string;
+    }>
+  ) =>
+    attempts.map((a) => ({
+      id: a.id,
+      attemptNumber: a.attemptNumber,
+      questions: JSON.parse(a.questionsJson) as string[],
+      answers: JSON.parse(a.answersJson) as string[],
+      verdict: a.verdict,
+      confidence: a.confidence,
+      reasoning: a.reasoning,
+    }));
+
   const matchCards = [
     ...item.lostMatches.map((m) => ({
       matchId: m.id,
@@ -54,6 +77,7 @@ async function CaseFileContent({ id }: { id: string }) {
       explanation: m.explanation,
       status: m.status,
       candidate: toPublicItem(m.foundItem),
+      attempts: mapAttempts(m.attempts),
     })),
     ...item.foundMatches.map((m) => ({
       matchId: m.id,
@@ -65,6 +89,7 @@ async function CaseFileContent({ id }: { id: string }) {
       explanation: m.explanation,
       status: m.status,
       candidate: toPublicItem(m.lostItem),
+      attempts: mapAttempts(m.attempts),
     })),
   ].sort((a, b) => b.totalScore - a.totalScore);
 

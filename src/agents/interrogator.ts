@@ -3,6 +3,7 @@
 
 import { db } from "@/lib/db";
 import { callGeminiJson } from "@/lib/gemini";
+import { runCourierDispatch } from "./courier";
 import type {
   InterrogatorGradeOutput,
   InterrogatorQuestionsOutput,
@@ -346,6 +347,7 @@ export async function submitVerificationAnswers(
 
   const { match } = attempt;
   let flaggedForManualReview = false;
+  let courierResult = null;
 
   if (verdict === "verified") {
     await db.match.update({
@@ -365,6 +367,9 @@ export async function submitVerificationAnswers(
         summary: `Ownership VERIFIED on Attempt ${attempt.attemptNumber}/2 (${confidence}% confidence): ${reasoning}`,
       },
     });
+
+    // Trigger COURIER automatically on verification
+    courierResult = await runCourierDispatch(match.id);
   } else if (attempt.attemptNumber >= 2) {
     flaggedForManualReview = true;
     await db.match.update({
@@ -405,5 +410,6 @@ export async function submitVerificationAnswers(
     flaggedForManualReview,
     canRetry: verdict !== "verified" && attempt.attemptNumber < 2,
     usedFallback: aiGrade.usedFallback,
+    courier: courierResult,
   };
 }

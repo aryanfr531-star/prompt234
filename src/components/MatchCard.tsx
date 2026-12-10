@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { MapPin, Clock, ShieldCheck, ExternalLink } from "lucide-react";
+import { MapPin, Clock, ExternalLink } from "lucide-react";
 import type { PublicItem } from "@/lib/serializers";
+import { VerificationChat, type PublicAttempt } from "./VerificationChat";
 
 export interface MatchCardProps {
   matchId: string;
@@ -12,6 +13,7 @@ export interface MatchCardProps {
   explanation: string;
   status: string;
   candidate: PublicItem;
+  attempts: PublicAttempt[];
 }
 
 function ScoreBar({
@@ -42,6 +44,7 @@ function ScoreBar({
 }
 
 export function MatchCard({
+  matchId,
   totalScore,
   attrScore,
   textScore,
@@ -50,6 +53,7 @@ export function MatchCard({
   explanation,
   status,
   candidate,
+  attempts,
 }: MatchCardProps) {
   return (
     <div className="rounded-2xl border border-amber-500/30 bg-[#0d1526]/95 p-5 space-y-4 shadow-md">
@@ -72,7 +76,8 @@ export function MatchCard({
                 {candidate.type}
               </span>
               <span className="text-xs text-slate-400">
-                {candidate.brand} • {candidate.color}
+                {candidate.brand} • {candidate.color} • Reported by{" "}
+                {candidate.reporterName ?? "Campus Student"}
               </span>
             </div>
             <Link
@@ -127,20 +132,7 @@ export function MatchCard({
         {explanation}
       </div>
 
-      <div className="flex items-center justify-between pt-1">
-        <span className="text-[11px] text-slate-400">
-          Reported by {candidate.reporterName ?? "Campus Student"}
-        </span>
-        <button
-          type="button"
-          disabled
-          title="Interrogator ownership verification unlocks in Milestone 4"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-400 cursor-not-allowed"
-        >
-          <ShieldCheck className="h-3.5 w-3.5 text-amber-400/60" />
-          Verify Ownership (M4)
-        </button>
-      </div>
+      <VerificationChat matchId={matchId} matchStatus={status} attempts={attempts} />
     </div>
   );
 }
