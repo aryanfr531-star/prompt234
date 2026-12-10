@@ -9,11 +9,10 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: radial-gradient(circle at top right, #13203d 0%, #070c18 55%);
+  background: radial-gradient(circle at top right, #111c36 0%, #070c18 60%);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }

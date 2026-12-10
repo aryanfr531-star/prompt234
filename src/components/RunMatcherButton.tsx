@@ -46,12 +46,12 @@ export function RunMatcherButton({ itemId }: { itemId: string }) {
         type="button"
         onClick={handleRun}
         disabled={loading}
-        className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 transition-colors disabled:opacity-60"
+        className="inline-flex h-10 items-center gap-2 rounded-xl bg-sky-500 px-4 text-xs font-semibold text-slate-950 hover:bg-sky-400 transition-colors disabled:opacity-60 cursor-pointer"
       >
         {loading ? (
           <>
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            Scanning Opposite Reports...
+            Scanning Reports...
           </>
         ) : (
           <>
@@ -60,7 +60,7 @@ export function RunMatcherButton({ itemId }: { itemId: string }) {
           </>
         )}
       </button>
-      {note ? <span className="text-xs text-amber-300">{note}</span> : null}
+      {note ? <span className="text-xs text-sky-300">{note}</span> : null}
     </div>
   );
 }

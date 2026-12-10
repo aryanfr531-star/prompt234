@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sleuth — The Campus Lost & Found Detective
 
-## Getting Started
+An AI-powered Lost & Found platform built for **PromptWars** using **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Prisma + SQLite**, and **Google Gemini (`@google/genai`)**.
 
-First, run the development server:
+## How the 4-Agent Pipeline Works
+1. **Scout (`src/agents/scout.ts`)** — Inspects uploaded photos and descriptions, extracts structured attributes (`category`, `brand`, `color`, `material`, `size`, `condition`), and locks secret `hiddenDetails` strictly on the server (never sent to the browser).
+2. **Matcher (`src/agents/matcher.ts`)** — Scores opposite-type open items (`50%` visual/attributes + `20%` text + `15%` time plausibility + `15%` campus zone distance), returns top matches, and logs rejected decoys to the timeline.
+3. **Interrogator (`src/agents/interrogator.ts`)** — Generates 3 non-leaking questions from the found item's secret `hiddenDetails`, grades claimant answers (`verified` / `needs_more` / `rejected`), and enforces a max-2-attempt manual review limit.
+4. **Courier (`src/agents/courier.ts`)** — Generates a pickup code (`SL-XXXX`), suggests a midpoint campus handover desk, dispatches in-app alerts + simulated Email/WhatsApp messages, and tracks `reported -> matched -> verified -> handed_over -> closed`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+*(Every Gemini call retries once and automatically falls back to deterministic keyword heuristics if `GEMINI_API_KEY` is blank or offline, so demos never crash.)*
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 5-Step Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Install dependencies:**
+   ```powershell
+   npm.cmd install
+   ```
+2. **Add your Gemini API key (optional — heuristic fallback works even without a key):**
+   Open `.env.local` and paste your Google AI Studio key:
+   ```env
+   GEMINI_API_KEY="your-key-here"
+   GEMINI_MODEL="gemini-3.8-flash"
+   ```
+3. **Create the local SQLite database (`prisma/dev.db`):**
+   ```powershell
+   npx.cmd prisma db push
+   ```
+4. **Seed the 16 demo campus cases (8 lost, 8 found, 3 true matches, 2 decoys):**
+   ```powershell
+   npm.cmd run seed
+   ```
+5. **Start the app & run the 1-click demo:**
+   ```powershell
+   npm.cmd run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) and click **Run Demo Pipeline**!
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 2-Minute Live Demo Script
+1. Click **Run Demo Pipeline** on `/` — resets to the 16 seed cases, runs Matcher on all 3 pairs (showing decoy rejections!), and runs Interrogator + Courier end-to-end on Rahul's Lenovo charger.
+2. Open **Inspect Verified Case** (`/case/lost-lenovo-charger`) to show the 5-step Status Tracker, Pickup Code, Handover Desk, and full 4-agent **Case File Timeline**.
+3. Open **Simulated Outbox** (`/outbox`) and **Alerts** (`/notifications`) while switching Demo Users (`Rahul` / `Ananya`).
+4. Open `/case/lost-sony-headphones` (Aryan's Sony headphones) to show the **boAt Rockerz decoy rejected** in the timeline and run a live **Verify Ownership** quiz!
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Swapping Placeholder Photos with Real Images
+Seed placeholder graphics live in `public/uploads/seed/`. You can drop real photos (`lost-1-sony-headphones.svg`, etc., or update `fileName` in `prisma/seed.ts` to `.jpg`/`.png` and re-run `npm.cmd run seed`) anytime.

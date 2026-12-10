@@ -16,10 +16,10 @@ async function NotificationsContent() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-100">Alerts for {user.name}</h1>
-          <p className="text-sm text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-bold text-white">Alerts for {user.name}</h1>
+          <p className="text-sm text-slate-300">
             In-app handover alerts sent by the Courier agent when ownership is verified.
           </p>
         </div>
@@ -27,40 +27,40 @@ async function NotificationsContent() {
       </div>
 
       {notifications.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-10 text-center space-y-2">
-          <Bell className="mx-auto h-8 w-8 text-slate-500" />
-          <p className="text-sm font-medium text-slate-300">No alerts for {user.name} yet</p>
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/70 p-10 text-center space-y-2">
+          <Bell className="mx-auto h-8 w-8 text-slate-400" />
+          <p className="text-sm font-medium text-slate-200">No alerts for {user.name} yet</p>
           <p className="text-xs text-slate-400">
-            Verify ownership on a matched case to see Courier deliver pickup codes &amp; handover
+            Verify ownership on a matched case to see Courier deliver pickup codes and handover
             instructions here.
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {notifications.map((n) => (
             <Link
               key={n.id}
               href={`/case/${n.itemId}`}
-              className={`block rounded-xl border p-4 transition-colors ${
+              className={`block rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 ${
                 n.read
-                  ? "border-slate-800 bg-[#0d1526]/70 hover:border-slate-700"
-                  : "border-amber-500/40 bg-amber-500/5 hover:border-amber-400"
+                  ? "border-white/[0.08] bg-[#0d1526]/80 hover:border-white/20"
+                  : "border-sky-400/40 bg-sky-500/10 hover:border-sky-400/60"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   {!n.read ? (
-                    <span className="h-2 w-2 rounded-full bg-amber-400" title="Unread" />
+                    <span className="h-2 w-2 rounded-full bg-sky-400" title="Unread" />
                   ) : null}
-                  <h2 className="text-sm font-semibold text-amber-300">{n.title}</h2>
+                  <h2 className="text-sm font-semibold text-white">{n.title}</h2>
                 </div>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-slate-400" suppressHydrationWarning>
                   {new Date(n.createdAt).toLocaleString()}
                 </span>
               </div>
-              <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">{n.message}</p>
-              <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-amber-400">
-                Open Case File <ArrowRight className="h-3 w-3" />
+              <p className="mt-2 text-sm text-slate-300 leading-relaxed">{n.message}</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-sky-300">
+                Open Case File <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
           ))}
@@ -74,7 +74,7 @@ export default function NotificationsPage() {
   return (
     <Suspense
       fallback={
-        <div className="rounded-xl border border-slate-800 bg-[#0d1526]/60 p-8 text-sm text-slate-400">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/60 p-8 text-sm text-slate-300">
           Loading alerts...
         </div>
       }

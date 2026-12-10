@@ -16,7 +16,7 @@ export interface PublicAttempt {
   attemptNumber: number;
   questions: string[];
   answers: string[];
-  verdict: string; // pending | verified | needs_more | rejected
+  verdict: string;
   confidence: number;
   reasoning: string;
 }
@@ -112,26 +112,26 @@ export function VerificationChat({
   }
 
   return (
-    <div className="mt-3 space-y-3 border-t border-slate-800/80 pt-3">
+    <div className="mt-2 space-y-4 border-t border-white/[0.08] pt-4">
       {completedAttempts.map((att) => {
         const isPassed = att.verdict === "verified";
         const isNeedsMore = att.verdict === "needs_more";
         return (
           <div
             key={att.id}
-            className={`rounded-xl border p-3.5 text-xs space-y-2 ${
+            className={`rounded-2xl border p-4 text-xs space-y-2 ${
               isPassed
-                ? "border-emerald-500/40 bg-emerald-500/10"
+                ? "border-violet-400/40 bg-violet-500/10"
                 : isNeedsMore
-                ? "border-amber-500/40 bg-amber-500/10"
-                : "border-rose-500/40 bg-rose-500/10"
+                ? "border-sky-400/40 bg-sky-500/10"
+                : "border-rose-400/40 bg-rose-500/10"
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-bold uppercase tracking-wider text-slate-100">
-                Attempt {att.attemptNumber}/2 • {att.verdict.replace("_", " ")}
+              <span className="font-semibold uppercase tracking-wide text-white">
+                Attempt {att.attemptNumber}/2 · {att.verdict.replace("_", " ")}
               </span>
-              <span className="font-mono font-semibold text-slate-200">
+              <span className="font-semibold text-slate-200">
                 Confidence: {att.confidence}%
               </span>
             </div>
@@ -141,7 +141,7 @@ export function VerificationChat({
       })}
 
       {error ? (
-        <p className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+        <p className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs text-rose-200">
           {error}
         </p>
       ) : null}
@@ -156,27 +156,27 @@ export function VerificationChat({
           handoverZone={handoverZone}
         />
       ) : matchStatus === "manual_review" ? (
-        <div className="flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-3 text-xs font-semibold text-rose-200">
+        <div className="flex items-center gap-2 rounded-2xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-semibold text-rose-200">
           <AlertTriangle className="h-4 w-4 text-rose-400 shrink-0" />
           Max 2 attempts reached — flagged for Campus Security Desk manual review.
         </div>
       ) : activeAttemptId && questions.length === 3 ? (
         <form
           onSubmit={handleSubmitAnswers}
-          className="rounded-xl border border-purple-500/30 bg-slate-900/80 p-4 space-y-3"
+          className="rounded-2xl border border-violet-400/30 bg-white/[0.02] p-4 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-purple-300">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-violet-300">
               <ShieldAlert className="h-3.5 w-3.5" />
-              Interrogator Quiz • Attempt {attemptNum} of 2
+              Interrogator Quiz · Attempt {attemptNum} of 2
             </span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-slate-400">
               Never reveals secret clues
             </span>
           </div>
 
           {questions.map((q, idx) => (
-            <div key={idx} className="space-y-1">
+            <div key={idx} className="space-y-2">
               <label className="block text-xs font-medium text-slate-200">
                 {idx + 1}. {q}
               </label>
@@ -191,7 +191,7 @@ export function VerificationChat({
                   setAnswers(next);
                 }}
                 placeholder="Type your specific answer..."
-                className="w-full rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-purple-400 focus:outline-none"
+                className="w-full rounded-xl border border-white/[0.10] bg-slate-950/70 px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:border-violet-400 focus:outline-none"
               />
             </div>
           ))}
@@ -199,7 +199,7 @@ export function VerificationChat({
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-lg bg-purple-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-purple-400 transition-colors disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-xl bg-violet-500 px-4 text-xs font-semibold text-white hover:bg-violet-400 transition-colors disabled:opacity-60 cursor-pointer"
           >
             {loading ? (
               <>
@@ -215,17 +215,17 @@ export function VerificationChat({
           </button>
         </form>
       ) : (
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-[11px] text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs text-slate-300">
             {completedAttempts.length === 1
               ? "Attempt 1 failed — 1 final verification attempt remaining."
-              : "Interrogator will ask 3 questions based on hidden clues."}
+              : "Interrogator asks 3 questions based on hidden clues."}
           </span>
           <button
             type="button"
             onClick={handleStart}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 transition-colors disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-xl bg-violet-500 px-4 text-xs font-semibold text-white hover:bg-violet-400 transition-colors disabled:opacity-60 cursor-pointer"
           >
             {loading ? (
               <>

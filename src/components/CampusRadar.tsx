@@ -7,38 +7,38 @@ export function CampusRadar({
   zoneCounts: Record<string, number>;
 }) {
   return (
-    <section className="rounded-2xl border border-slate-800 bg-[#0d1526]/80 p-5 space-y-4">
+    <section className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/90 p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-amber-400" />
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200">
+          <MapPin className="h-4 w-4 text-slate-300" />
+          <h2 className="text-sm font-semibold text-white">
             Campus Zones &amp; Proximity Grid
           </h2>
         </div>
         <span className="text-xs text-slate-400">
-          Used by Matcher (distance scoring) &amp; Courier (midpoint handover)
+          Used by Matcher for distance scoring &amp; Courier for midpoint handovers
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {CAMPUS_ZONES.map((zone) => {
           const count = zoneCounts[zone.name] ?? 0;
           return (
             <div
               key={zone.name}
-              className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 flex items-center justify-between gap-2"
+              className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 flex items-center justify-between gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/20"
             >
-              <div>
-                <p className="text-xs font-semibold text-slate-200">{zone.name}</p>
-                <p className="text-[10px] font-mono text-slate-500">
-                  ({zone.x}, {zone.y})
+              <div className="space-y-1">
+                <p className="text-sm font-medium text-slate-100">{zone.name}</p>
+                <p className="text-xs text-slate-400">
+                  Grid ({zone.x}, {zone.y})
                 </p>
               </div>
               <span
-                className={`rounded-full px-2 py-0.5 font-mono text-xs font-bold ${
+                className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                   count > 0
-                    ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
-                    : "bg-slate-800 text-slate-500"
+                    ? "bg-sky-500/15 text-sky-300 border border-sky-400/30"
+                    : "bg-white/[0.05] text-slate-400"
                 }`}
               >
                 {count}
