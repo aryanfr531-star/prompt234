@@ -1,0 +1,120 @@
+// Prisma schema for Sleuth — defines all 6 SQLite tables in one place.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String                @id @default(cuid())
+  name          String
+  email         String
+  phone         String
+  role          String                @default("student")
+  items         Item[]
+  attempts      VerificationAttempt[]
+  notifications Notification[]
+  createdAt     DateTime              @default(now())
+}
+
+model Item {
+  id               String        @id @default(cuid())
+  type             String        // "lost" or "found"
+  title            String
+  description      String
+  imageUrl         String
+  zone             String
+  occurredAt       DateTime
+  status           String        @default("reported") // reported | matched | verified | handed_over | closed | manual_review
+  category         String        @default("Other")
+  brand            String        @default("Unknown")
+  color            String        @default("Unknown")
+  material         String        @default("Unknown")
+  size             String        @default("Medium")
+  distinctiveMarks String        @default("")
+  condition        String        @default("Good")
+  // Server-only JSON array of secret ownership clues. NEVER send to the browser!
+  hiddenDetails    String        @default("[]")
+  reporterId       String
+  reporter         User          @relation(fields: [reporterId], references: [id])
+  lostMatches      Match[]       @relation("LostItemMatches")
+  foundMatches     Match[]       @relation("FoundItemMatches")
+  events           CaseEvent[]
+  notifications    Notification[]
+  createdAt        DateTime      @default(now())
+}
+
+model Match {
+  id            String                @id @default(cuid())
+  lostItemId    String
+  foundItemId   String
+  lostItem      Item                  @relation("LostItemMatches", fields: [lostItemId], references: [id])
+  foundItem     Item                  @relation("FoundItemMatches", fields: [foundItemId], references: [id])
+  totalScore    Int
+  attrScore     Int
+  textScore     Int
+  timeScore     Int
+  locationScore Int
+  explanation   String
+  status        String                @default("pending") // pending | verifying | verified | rejected | manual_review
+  pickupCode    String?
+  handoverZone  String?
+  attempts      VerificationAttempt[]
+  events        CaseEvent[]
+  createdAt     DateTime              @default(now())
+}
+
+model VerificationAttempt {
+  id            String   @id @default(cuid())
+  matchId       String
+  match         Match    @relation(fields: [matchId], references: [id])
+  claimantId    String
+  claimant      User     @relation(fields: [claimantId], references: [id])
+  attemptNumber Int
+  questionsJson String   // JSON array of 3 questions
+  answersJson   String   @default("[]") // JSON array of 3 claimant answers
+  verdict       String   @default("pending") // pending | verified | needs_more | rejected
+  confidence    Int      @default(0)
+  reasoning     String   @default("")
+  createdAt     DateTime @default(now())
+}
+
+model CaseEvent {
+  id          String   @id @default(cuid())
+  itemId      String
+  item        Item     @relation(fields: [itemId], references: [id])
+  matchId     String?
+  match       Match?   @relation(fields: [matchId], references: [id])
+  agent       String   // SCOUT | MATCHER | INTERROGATOR | COURIER | SYSTEM
+  action      String
+  summary     String
+  detailsJson String   @default("{}")
+  createdAt   DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  itemId    String
+  item      Item     @relation(fields: [itemId], references: [id])
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model OutboxMessage {
+  id            String   @id @default(cuid())
+  recipientName String
+  channel       String   // "email" or "whatsapp"
+  destination   String
+  subject       String
+  body          String
+  itemId        String
+  createdAt     DateTime @default(now())
+}
