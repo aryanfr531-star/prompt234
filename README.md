@@ -2,6 +2,13 @@
 
 An AI-powered Lost & Found platform built for **PromptWars** using **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Prisma + SQLite**, and **Google Gemini (`@google/genai`)**.
 
+## Live Deployment
+
+- **Live URL:** https://sleuth-campus.vercel.app
+- **GitHub Repository:** https://github.com/aryanfr531-star/prompt234
+
+> **Note on Vercel serverless mode:** Because Sleuth uses a local SQLite file (`prisma/dev.db`) and saves new uploads to `/public/uploads`, the Vercel deployment ships pre-seeded with the campus dataset so pages load cleanly, while **Run Demo** and newly uploaded photos/reports only live ephemerally in that serverless instance (`/tmp`) unless upgraded to a hosted Postgres database and cloud object storage. If visitors outside your Vercel team see a Vercel login gate, you can turn off Vercel Authentication under **Project Settings -> Deployment Protection** in your Vercel dashboard.
+
 ## How the 4-Agent Pipeline Works
 1. **Scout (`src/agents/scout.ts`)** — Inspects uploaded photos and descriptions, extracts structured attributes (`category`, `brand`, `color`, `material`, `size`, `condition`), and locks secret `hiddenDetails` strictly on the server (never sent to the browser).
 2. **Matcher (`src/agents/matcher.ts`)** — Scores opposite-type open items (`50%` visual/attributes + `20%` text + `15%` time plausibility + `15%` campus zone distance), returns top matches, and logs rejected decoys to the timeline.
@@ -46,5 +53,5 @@ An AI-powered Lost & Found platform built for **PromptWars** using **Next.js (Ap
 3. Open **Simulated Outbox** (`/outbox`) and **Alerts** (`/notifications`) while switching Demo Users (`Rahul` / `Ananya`).
 4. Open `/case/lost-sony-headphones` (Aryan's Sony headphones) to show the **boAt Rockerz decoy rejected** in the timeline and run a live **Verify Ownership** quiz!
 
-## Swapping Placeholder Photos with Real Images
-Seed placeholder graphics live in `public/uploads/seed/`. You can drop real photos (`lost-1-sony-headphones.svg`, etc., or update `fileName` in `prisma/seed.ts` to `.jpg`/`.png` and re-run `npm.cmd run seed`) anytime.
+## Seed Photos & Remaining Images
+Real 4:3 demo item photos live in `public/seed/` (12 generated photos are included; [prisma/seed.ts](prisma/seed.ts) automatically uses `/seed/<item-id>.jpg` whenever present and falls back to `/uploads/seed/*.svg` icon placeholders otherwise). Drop `.jpg` photos for the remaining 4 items (`found-sony-headphones.jpg`, `found-teal-bottle.jpg`, `found-lenovo-charger.jpg`, `found-hostel-keys.jpg`) into `public/seed/` and re-run `npm run seed` to attach them too.
