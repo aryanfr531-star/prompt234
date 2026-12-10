@@ -75,6 +75,16 @@ async function CaseFileContent({ id }: { id: string }) {
                   </span>
                 </div>
                 <div className="rounded-lg bg-slate-900/70 p-2.5 border border-slate-800">
+                  <span className="text-slate-400 block">Material / Size</span>
+                  <span className="font-medium text-slate-200">
+                    {publicItem.material} • {publicItem.size}
+                  </span>
+                </div>
+                <div className="rounded-lg bg-slate-900/70 p-2.5 border border-slate-800">
+                  <span className="text-slate-400 block">Condition</span>
+                  <span className="font-medium text-slate-200">{publicItem.condition}</span>
+                </div>
+                <div className="rounded-lg bg-slate-900/70 p-2.5 border border-slate-800">
                   <span className="text-slate-400 block">Reporter</span>
                   <span className="font-medium text-slate-200">
                     {publicItem.reporterName ?? "Campus Student"}
@@ -86,7 +96,7 @@ async function CaseFileContent({ id }: { id: string }) {
                   </span>
                   <span className="font-medium text-slate-200">{publicItem.zone}</span>
                 </div>
-                <div className="rounded-lg bg-slate-900/70 p-2.5 border border-slate-800 col-span-2">
+                <div className="rounded-lg bg-slate-900/70 p-2.5 border border-slate-800 col-span-2 sm:col-span-3">
                   <span className="text-slate-400 flex items-center gap-1">
                     <Clock className="h-3 w-3 text-slate-400" /> Reported Time
                   </span>
