@@ -11,19 +11,19 @@ async function ReportFoundContent() {
     <div className="mx-auto max-w-2xl space-y-6">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-150 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Dashboard
       </Link>
 
-      <div className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/90 p-6 sm:p-8 space-y-6">
+      <div className="sleuth-card p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-400">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--found-tint)] text-[var(--found-text)]">
             <FilePlus2 className="h-5 w-5" />
           </div>
           <div className="space-y-1">
-            <h1 className="text-2xl font-bold text-white">Report a Found Item</h1>
-            <p className="text-xs text-slate-300">
+            <h1 className="text-2xl font-bold text-[var(--ink)]">Report a Found Item</h1>
+            <p className="text-xs text-[var(--muted)]">
               Scout AI locks unique hidden clues on the server so only the real owner can claim it.
             </p>
           </div>
@@ -39,7 +39,7 @@ export default function ReportFoundPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-2xl rounded-2xl border border-white/[0.08] bg-[#0d1526]/60 p-8 text-sm text-slate-300">
+        <div className="mx-auto max-w-2xl sleuth-card p-8 text-sm text-[var(--muted)]">
           Loading found report form...
         </div>
       }

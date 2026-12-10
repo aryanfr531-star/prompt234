@@ -119,29 +119,29 @@ export function ReportForm({ type, activeUserName }: ReportFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-xs text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[#f8fafc] px-4 py-3 text-xs text-[var(--muted)]">
         <span>
-          Filing as <strong className="text-white">{activeUserName}</strong>{" "}
+          Filing as <strong className="text-[var(--ink)]">{activeUserName}</strong>{" "}
           (switch anytime in header)
         </span>
         <button
           type="button"
           onClick={fillDemoSample}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/[0.12] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] shadow-[var(--card-shadow)] hover:border-slate-300 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
         >
-          <Sparkles className="h-3.5 w-3.5 text-sky-400" /> Fill Sample
+          <Sparkles className="h-3.5 w-3.5 text-[var(--ink-strong)]" /> Fill Sample
         </button>
       </div>
 
       {error ? (
-        <div className="flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
-          <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800">
+          <AlertCircle className="h-4 w-4 text-rose-600 shrink-0" />
           <span>{error}</span>
         </div>
       ) : null}
 
-      <div className="space-y-2">
-        <label className="block text-xs font-semibold uppercase tracking-wide text-slate-300">
+      <div className="space-y-1.5">
+        <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
           Item Name / Headline *
         </label>
         <input
@@ -155,12 +155,12 @@ export function ReportForm({ type, activeUserName }: ReportFormProps) {
               ? "e.g., Black Sony WH-1000XM4 Headphones"
               : "e.g., Teal Insulated Water Bottle"
           }
-          className="w-full rounded-xl border border-white/[0.10] bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none"
+          className="sleuth-input w-full px-3.5 py-2.5 text-sm placeholder-[#64748b]"
         />
       </div>
 
-      <div className="space-y-2">
-        <label className="block text-xs font-semibold uppercase tracking-wide text-slate-300">
+      <div className="space-y-1.5">
+        <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
           Detailed Description &amp; Hidden Clues *
         </label>
         <textarea
@@ -170,34 +170,34 @@ export function ReportForm({ type, activeUserName }: ReportFormProps) {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Describe brand, color, scratches, stickers, items inside pockets, lock-screen notes, or initials. Scout locks private clues on the server for ownership verification."
-          className="w-full rounded-xl border border-white/[0.10] bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none"
+          className="sleuth-input w-full px-3.5 py-2.5 text-sm placeholder-[#64748b]"
         />
-        <p className="flex items-center gap-1.5 text-xs text-slate-400">
-          <Lock className="h-3.5 w-3.5 text-slate-300" />
+        <p className="flex items-center gap-1.5 text-xs text-[var(--muted)]">
+          <Lock className="h-3.5 w-3.5" />
           Secret clues extracted by Scout are NEVER shown publicly.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2">
-          <label className="block text-xs font-semibold uppercase tracking-wide text-slate-300">
+        <div className="space-y-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
             Campus Zone *
           </label>
           <select
             value={zone}
             onChange={(e) => setZone(e.target.value)}
-            className="w-full rounded-xl border border-white/[0.10] bg-slate-950/70 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+            className="sleuth-input w-full px-3.5 py-2.5 text-sm"
           >
             {ZONE_NAMES.map((z) => (
-              <option key={z} value={z} className="bg-slate-900">
+              <option key={z} value={z}>
                 {z}
               </option>
             ))}
           </select>
         </div>
 
-        <div className="space-y-2">
-          <label className="block text-xs font-semibold uppercase tracking-wide text-slate-300">
+        <div className="space-y-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
             {isLost ? "When Was It Lost?" : "When Was It Found?"} *
           </label>
           <input
@@ -205,16 +205,16 @@ export function ReportForm({ type, activeUserName }: ReportFormProps) {
             required
             value={occurredAt}
             onChange={(e) => setOccurredAt(e.target.value)}
-            className="w-full rounded-xl border border-white/[0.10] bg-slate-950/70 px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+            className="sleuth-input w-full px-3.5 py-2.5 text-sm"
           />
         </div>
       </div>
 
-      <div className="space-y-2">
-        <label className="block text-xs font-semibold uppercase tracking-wide text-slate-300">
+      <div className="space-y-1.5">
+        <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
           Photo (Optional — JPG, PNG, WebP up to 5 MB)
         </label>
-        <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/[0.10] bg-white/[0.02] p-6 text-center hover:border-white/25 transition-colors">
+        <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-[#f8fafc] p-6 text-center hover:border-[var(--ink-strong)] transition-colors duration-150">
           {previewUrl ? (
             <div className="space-y-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -223,17 +223,17 @@ export function ReportForm({ type, activeUserName }: ReportFormProps) {
                 alt="Upload preview"
                 className="mx-auto max-h-44 rounded-xl object-contain"
               />
-              <span className="block text-xs text-slate-200">
+              <span className="block text-xs text-[var(--ink)]">
                 {file?.name} — click to replace
               </span>
             </div>
           ) : (
-            <div className="space-y-2">
-              <Upload className="mx-auto h-6 w-6 text-slate-300" />
-              <p className="text-xs font-medium text-slate-200">
+            <div className="space-y-1.5">
+              <Upload className="mx-auto h-6 w-6 text-[var(--muted)]" />
+              <p className="text-xs font-medium text-[var(--ink)]">
                 Click to upload a photo for Scout Vision analysis
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--muted)]">
                 Or submit without a photo to analyze from text description
               </p>
             </div>
@@ -250,11 +250,7 @@ export function ReportForm({ type, activeUserName }: ReportFormProps) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className={`w-full inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:opacity-60 cursor-pointer ${
-          isLost
-            ? "bg-amber-500 text-slate-950 hover:bg-amber-400"
-            : "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
-        }`}
+        className="w-full inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--ink-strong)] px-5 text-sm font-semibold text-white hover:bg-[#0f172a] transition-all duration-150 disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
       >
         {isSubmitting ? (
           <>

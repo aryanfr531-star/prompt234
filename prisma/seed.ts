@@ -461,7 +461,9 @@ function buildPlaceholderSvg(item: SeedItemInput): string {
 
 export async function runSeed() {
   const seedDir = path.join(process.cwd(), "public", "uploads", "seed");
-  fs.mkdirSync(seedDir, { recursive: true });
+  if (!fs.existsSync(seedDir)) {
+    fs.mkdirSync(seedDir, { recursive: true });
+  }
 
   // Clear existing records cleanly in dependency order so seed can be re-run safely
   await prisma.outboxMessage.deleteMany();
@@ -476,11 +478,16 @@ export async function runSeed() {
     await prisma.user.create({ data: user });
   }
 
+  const publicSeedDir = path.join(process.cwd(), "public", "seed");
   const now = Date.now();
   for (const seed of SEED_ITEMS) {
-    const svgPath = path.join(seedDir, seed.fileName);
-    if (!fs.existsSync(svgPath)) {
-      fs.writeFileSync(svgPath, buildPlaceholderSvg(seed), "utf8");
+    const photoFileName = `${seed.id}.jpg`;
+    const hasSeedPhoto = fs.existsSync(path.join(publicSeedDir, photoFileName));
+    if (!hasSeedPhoto) {
+      const svgPath = path.join(seedDir, seed.fileName);
+      if (!fs.existsSync(svgPath)) {
+        fs.writeFileSync(svgPath, buildPlaceholderSvg(seed), "utf8");
+      }
     }
 
     const occurredAt = new Date(now - seed.hoursAgo * 60 * 60 * 1000);
@@ -490,7 +497,9 @@ export async function runSeed() {
         type: seed.type,
         title: seed.title,
         description: seed.description,
-        imageUrl: `/uploads/seed/${seed.fileName}`,
+        imageUrl: hasSeedPhoto
+          ? `/seed/${photoFileName}`
+          : `/uploads/seed/${seed.fileName}`,
         zone: seed.zone,
         occurredAt,
         status: "reported",

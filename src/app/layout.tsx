@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Geist } from "next/font/google";
+import { Geist, Source_Serif_4 } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -20,15 +27,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} h-full antialiased dark`}
+      className={`${geistSans.variable} ${sourceSerif.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col font-sans bg-[#070c18] text-slate-100"
+        className="min-h-full flex flex-col font-sans bg-[var(--bg)] text-[var(--ink)] overflow-x-clip"
       >
         <Suspense
           fallback={
-            <div className="h-16 border-b border-white/[0.08] bg-[#070c18]/90" />
+            <div className="h-16 border-b border-[var(--border)] bg-[rgba(251,249,244,0.8)]" />
           }
         >
           <Navbar />

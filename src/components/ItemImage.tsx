@@ -9,17 +9,34 @@ import {
   KeyRound,
   BookOpen,
   Glasses,
+  Umbrella,
+  Plug,
+  Calculator,
   Package,
 } from "lucide-react";
 
 interface ItemImageProps {
   src?: string | null;
   category: string;
+  title?: string;
   type: "lost" | "found";
   className?: string;
 }
 
-function CategoryIcon({ category, className }: { category: string; className?: string }) {
+function CategoryIcon({
+  category,
+  title = "",
+  className,
+}: {
+  category: string;
+  title?: string;
+  className?: string;
+}) {
+  const t = title.toLowerCase();
+  if (t.includes("umbrella")) return <Umbrella className={className} />;
+  if (t.includes("charger") || t.includes("plug")) return <Plug className={className} />;
+  if (t.includes("calculator")) return <Calculator className={className} />;
+
   switch (category.toLowerCase()) {
     case "electronics":
       return <Headphones className={className} />;
@@ -40,27 +57,34 @@ function CategoryIcon({ category, className }: { category: string; className?: s
   }
 }
 
-export function ItemImage({ src, category, type, className = "" }: ItemImageProps) {
-  const isDefaultPlaceholder =
-    !src ||
-    src.endsWith("/default-lost.svg") ||
-    src.endsWith("/default-found.svg");
+export function ItemImage({
+  src,
+  category,
+  title,
+  type,
+  className = "",
+}: ItemImageProps) {
+  const isPlaceholder =
+    !src || (src.startsWith("/uploads/seed/") && src.endsWith(".svg"));
   const [failed, setFailed] = useState(false);
 
-  const gradientClass =
-    type === "lost"
-      ? "bg-gradient-to-br from-[#191826] via-[#13192c] to-[#261c12]"
-      : "bg-gradient-to-br from-[#0e1d24] via-[#111c2d] to-[#102822]";
-  const iconTone = type === "lost" ? "text-amber-400/80" : "text-emerald-400/80";
+  const tintBg =
+    type === "lost" ? "bg-[var(--lost-tint)]" : "bg-[var(--found-tint)]";
+  const iconTone =
+    type === "lost" ? "text-[var(--lost-text)]" : "text-[var(--found-text)]";
 
-  if (isDefaultPlaceholder || failed) {
+  if (isPlaceholder || failed) {
     return (
       <div
-        className={`relative aspect-[4/3] w-full overflow-hidden flex items-center justify-center ${gradientClass} ${className}`}
+        className={`relative aspect-[16/10] w-full overflow-hidden flex items-center justify-center ${tintBg} ${className}`}
         aria-hidden="true"
       >
-        <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white/[0.04]">
-          <CategoryIcon category={category} className={`h-12 w-12 ${iconTone}`} />
+        <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)] shadow-[var(--card-shadow)]">
+          <CategoryIcon
+            category={category}
+            title={title}
+            className={`h-7 w-7 ${iconTone}`}
+          />
         </div>
       </div>
     );
@@ -68,14 +92,14 @@ export function ItemImage({ src, category, type, className = "" }: ItemImageProp
 
   return (
     <div
-      className={`relative aspect-[4/3] w-full overflow-hidden bg-slate-900 ${className}`}
+      className={`relative aspect-[16/10] w-full overflow-hidden ${tintBg} ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt=""
         onError={() => setFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        className="h-full w-full object-cover"
       />
     </div>
   );

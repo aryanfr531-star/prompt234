@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
     // Serve local /public/uploads files directly without extra optimization config.
     unoptimized: true,
   },
+  outputFileTracingIncludes: {
+    "/**": ["./prisma/dev.db"],
+  },
   turbopack: {
     rules: {
       "*.css": {

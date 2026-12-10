@@ -10,24 +10,24 @@ export interface TimelineEventItem {
 
 const AGENT_STYLE: Record<string, { badge: string; dot: string }> = {
   SCOUT: {
-    badge: "bg-white/[0.08] text-slate-200 border-white/[0.12]",
-    dot: "bg-slate-300",
+    badge: "bg-[#f1f5f9] text-[var(--ink)] border-[var(--border)]",
+    dot: "bg-[var(--ink-strong)]",
   },
   MATCHER: {
-    badge: "bg-sky-500/15 text-sky-300 border-sky-400/35",
-    dot: "bg-sky-400",
+    badge: "bg-[var(--match-tint)] text-[var(--match-text)] border-transparent",
+    dot: "bg-[var(--match-text)]",
   },
   INTERROGATOR: {
-    badge: "bg-violet-500/15 text-violet-300 border-violet-400/35",
-    dot: "bg-violet-400",
+    badge: "bg-[var(--recovered-tint)] text-[var(--recovered-text)] border-transparent",
+    dot: "bg-[var(--recovered-text)]",
   },
   COURIER: {
-    badge: "bg-emerald-500/15 text-emerald-300 border-emerald-400/35",
-    dot: "bg-emerald-400",
+    badge: "bg-[var(--found-tint)] text-[var(--found-text)] border-transparent",
+    dot: "bg-[var(--found-text)]",
   },
   SYSTEM: {
-    badge: "bg-white/[0.06] text-slate-300 border-white/[0.10]",
-    dot: "bg-slate-400",
+    badge: "bg-[#f1f5f9] text-[var(--muted)] border-[var(--border)]",
+    dot: "bg-[var(--muted)]",
   },
 };
 
@@ -49,35 +49,35 @@ function AgentIcon({ agent, isRejected }: { agent: string; isRejected: boolean }
 
 export function CaseTimeline({ events }: { events: TimelineEventItem[] }) {
   return (
-    <aside className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/90 p-6 space-y-4 h-fit">
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+    <aside className="sleuth-card p-6 space-y-4 h-fit">
+      <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
         <div className="flex items-center gap-2">
-          <FileText className="h-4 w-4 text-slate-300" />
-          <h2 className="text-sm font-semibold text-white">Case File Timeline</h2>
+          <FileText className="h-4 w-4 text-[var(--muted)]" />
+          <h2 className="text-sm font-semibold text-[var(--ink)]">Case File Timeline</h2>
         </div>
-        <span className="rounded-full border border-white/[0.10] bg-white/[0.04] px-2.5 py-0.5 text-xs text-slate-300">
+        <span className="rounded-full border border-[var(--border)] bg-[#f8fafc] px-2.5 py-0.5 text-xs font-medium text-[var(--muted)]">
           {events.length} events
         </span>
       </div>
 
       {events.length === 0 ? (
-        <p className="text-xs text-slate-300">No agent events logged yet.</p>
+        <p className="text-xs text-[var(--muted)]">No agent events logged yet.</p>
       ) : (
         <ol className="space-y-4">
           {events.map((ev) => {
             const isRejected = ev.action === "CANDIDATE_REJECTED";
             const style = isRejected
               ? {
-                  badge: "bg-rose-500/15 text-rose-300 border-rose-400/40",
-                  dot: "bg-rose-400",
+                  badge: "bg-rose-50 text-rose-700 border-rose-200",
+                  dot: "bg-rose-600",
                 }
               : AGENT_STYLE[ev.agent] ?? AGENT_STYLE.SYSTEM;
 
             return (
               <li
                 key={ev.id}
-                className={`relative pl-4 border-l space-y-2 ${
-                  isRejected ? "border-rose-500/40" : "border-white/[0.10]"
+                className={`relative pl-4 border-l space-y-1.5 ${
+                  isRejected ? "border-rose-200" : "border-[var(--border)]"
                 }`}
               >
                 <span
@@ -90,17 +90,17 @@ export function CaseTimeline({ events }: { events: TimelineEventItem[] }) {
                     <AgentIcon agent={ev.agent} isRejected={isRejected} />
                     {ev.agent} {isRejected ? "· DECOY REJECTED" : ""}
                   </span>
-                  <span className="text-xs text-slate-400" suppressHydrationWarning>
+                  <span className="text-xs text-[var(--muted)]" suppressHydrationWarning>
                     {new Date(ev.createdAt).toLocaleTimeString([], {
                       hour: "2-digit",
                       minute: "2-digit",
                     })}
                   </span>
                 </div>
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                <p className="text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
                   {ev.action.replace(/_/g, " ")}
                 </p>
-                <p className="text-xs text-slate-300 leading-relaxed">{ev.summary}</p>
+                <p className="text-xs text-[var(--ink)] leading-relaxed">{ev.summary}</p>
               </li>
             );
           })}

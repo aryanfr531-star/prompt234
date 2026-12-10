@@ -110,7 +110,7 @@ async function CaseFileContent({ id }: { id: string }) {
     <div className="space-y-6">
       <Link
         href="/items"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-150 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Items Board
       </Link>
@@ -119,75 +119,78 @@ async function CaseFileContent({ id }: { id: string }) {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">
-          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1526]/90">
-            <div className="max-h-72 overflow-hidden">
+          <div className="sleuth-card overflow-hidden">
+            <div className="max-h-72 overflow-hidden border-b border-[var(--border)]">
               <ItemImage
                 src={publicItem.imageUrl}
                 category={publicItem.category}
+                title={publicItem.title}
                 type={publicItem.type}
               />
             </div>
             <div className="p-6 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase border ${
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
                     publicItem.type === "lost"
-                      ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
-                      : "bg-emerald-500/20 text-emerald-300 border-emerald-400/40"
+                      ? "bg-[var(--lost-tint)] text-[var(--lost-text)]"
+                      : "bg-[var(--found-tint)] text-[var(--found-text)]"
                   }`}
                 >
                   {publicItem.type}
                 </span>
-                <span className="rounded-full border border-white/[0.10] bg-white/[0.05] px-2.5 py-0.5 text-xs text-slate-200 capitalize">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 py-0.5 text-xs text-[var(--muted)] capitalize">
                   {publicItem.status.replace("_", " ")}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.10] bg-white/[0.04] px-2.5 py-0.5 text-xs text-slate-300">
-                  <Lock className="h-3 w-3 text-slate-300" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[#f8fafc] px-2.5 py-0.5 text-xs text-[var(--muted)]">
+                  <Lock className="h-3 w-3" />
                   Secret clues locked on server
                 </span>
               </div>
 
-              <h1 className="text-2xl font-bold text-white">{publicItem.title}</h1>
-              <p className="text-sm leading-relaxed text-slate-300">{publicItem.description}</p>
+              <h1 className="text-2xl font-bold text-[var(--ink)]">{publicItem.title}</h1>
+              <p className="text-sm leading-relaxed text-[var(--muted)]">
+                {publicItem.description}
+              </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs">
-                <div className="rounded-xl bg-white/[0.03] p-3 border border-white/[0.08]">
-                  <span className="text-slate-400 block">Category</span>
-                  <span className="font-medium text-slate-100">{publicItem.category}</span>
+                <div className="rounded-xl bg-[#f8fafc] p-3 border border-[var(--border)]">
+                  <span className="text-[var(--muted)] block">Category</span>
+                  <span className="font-semibold text-[var(--ink)]">{publicItem.category}</span>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] p-3 border border-white/[0.08]">
-                  <span className="text-slate-400 block">Brand · Color</span>
-                  <span className="font-medium text-slate-100">
+                <div className="rounded-xl bg-[#f8fafc] p-3 border border-[var(--border)]">
+                  <span className="text-[var(--muted)] block">Brand · Color</span>
+                  <span className="font-semibold text-[var(--ink)]">
                     {publicItem.brand} · {publicItem.color}
                   </span>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] p-3 border border-white/[0.08]">
-                  <span className="text-slate-400 block">Material · Size</span>
-                  <span className="font-medium text-slate-100">
+                <div className="rounded-xl bg-[#f8fafc] p-3 border border-[var(--border)]">
+                  <span className="text-[var(--muted)] block">Material · Size</span>
+                  <span className="font-semibold text-[var(--ink)]">
                     {publicItem.material} · {publicItem.size}
                   </span>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] p-3 border border-white/[0.08]">
-                  <span className="text-slate-400 block">Condition</span>
-                  <span className="font-medium text-slate-100">{publicItem.condition}</span>
+                <div className="rounded-xl bg-[#f8fafc] p-3 border border-[var(--border)]">
+                  <span className="text-[var(--muted)] block">Condition</span>
+                  <span className="font-semibold text-[var(--ink)]">{publicItem.condition}</span>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] p-3 border border-white/[0.08]">
-                  <span className="text-slate-400 block">Reporter</span>
-                  <span className="font-medium text-slate-100">
+                <div className="rounded-xl bg-[#f8fafc] p-3 border border-[var(--border)]">
+                  <span className="text-[var(--muted)] block">Reporter</span>
+                  <span className="font-semibold text-[var(--ink)]">
                     {publicItem.reporterName ?? "Campus Student"}
                   </span>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] p-3 border border-white/[0.08]">
-                  <span className="text-slate-400 flex items-center gap-1">
-                    <MapPin className="h-3 w-3 text-slate-400" /> Zone
+                <div className="rounded-xl bg-[#f8fafc] p-3 border border-[var(--border)]">
+                  <span className="text-[var(--muted)] flex items-center gap-1">
+                    <MapPin className="h-3 w-3" /> Zone
                   </span>
-                  <span className="font-medium text-slate-100">{publicItem.zone}</span>
+                  <span className="font-semibold text-[var(--ink)]">{publicItem.zone}</span>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] p-3 border border-white/[0.08] col-span-2 sm:col-span-3">
-                  <span className="text-slate-400 flex items-center gap-1">
-                    <Clock className="h-3 w-3 text-slate-400" /> Reported Time
+                <div className="rounded-xl bg-[#f8fafc] p-3 border border-[var(--border)] col-span-2 sm:col-span-3">
+                  <span className="text-[var(--muted)] flex items-center gap-1">
+                    <Clock className="h-3 w-3" /> Reported Time
                   </span>
-                  <span className="font-medium text-slate-100" suppressHydrationWarning>
+                  <span className="font-semibold text-[var(--ink)]" suppressHydrationWarning>
                     {new Date(publicItem.occurredAt).toLocaleString()}
                   </span>
                 </div>
@@ -198,8 +201,8 @@ async function CaseFileContent({ id }: { id: string }) {
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-sky-400" />
-                <h2 className="text-sm font-semibold text-white">
+                <Sparkles className="h-4 w-4 text-[var(--match-text)]" />
+                <h2 className="text-[15px] font-semibold text-[var(--ink)]">
                   AI Match Candidates ({matchCards.length})
                 </h2>
               </div>
@@ -207,9 +210,9 @@ async function CaseFileContent({ id }: { id: string }) {
             </div>
 
             {matchCards.length === 0 ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/70 p-6 text-sm text-slate-300">
+              <div className="sleuth-card p-6 text-sm text-[var(--muted)]">
                 No matches scored above threshold yet. Click{" "}
-                <strong className="text-sky-300">Run Matcher AI</strong> above to compare this
+                <strong className="text-[var(--ink)]">Run Matcher AI</strong> above to compare this
                 case against all open {publicItem.type === "lost" ? "found" : "lost"} items.
               </div>
             ) : (
@@ -236,7 +239,7 @@ export default async function CasePage({
   return (
     <Suspense
       fallback={
-        <div className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/60 p-8 text-sm text-slate-300">
+        <div className="sleuth-card p-8 text-sm text-[var(--muted)]">
           Opening Case File...
         </div>
       }

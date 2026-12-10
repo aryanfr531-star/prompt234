@@ -4,12 +4,12 @@ import type { PublicItem } from "@/lib/serializers";
 import { ItemImage } from "./ItemImage";
 
 const STATUS_STYLE: Record<string, string> = {
-  reported: "bg-slate-900/85 text-slate-200 border-white/[0.12]",
-  matched: "bg-sky-500/20 text-sky-300 border-sky-400/40",
-  verified: "bg-violet-500/20 text-violet-300 border-violet-400/40",
-  handed_over: "bg-violet-500/20 text-violet-300 border-violet-400/40",
-  closed: "bg-violet-500/20 text-violet-300 border-violet-400/40",
-  manual_review: "bg-rose-500/20 text-rose-300 border-rose-400/40",
+  reported: "bg-[var(--card)] text-[var(--muted)] border-[var(--border)]",
+  matched: "bg-[var(--card)] text-[var(--muted)] border-[var(--border)]",
+  verified: "bg-[var(--recovered-tint)] text-[var(--recovered-text)] border-transparent",
+  handed_over: "bg-[var(--recovered-tint)] text-[var(--recovered-text)] border-transparent",
+  closed: "bg-[var(--recovered-tint)] text-[var(--recovered-text)] border-transparent",
+  manual_review: "bg-rose-50 text-rose-700 border-rose-200",
 };
 
 function formatRelativeTime(isoString: string): string {
@@ -22,10 +22,16 @@ function formatRelativeTime(isoString: string): string {
   return `${days}d ago`;
 }
 
+function formatStatusLabel(status: string): string {
+  const label = status.replace(/_/g, " ");
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
 export function ItemCard({ item }: { item: PublicItem }) {
   const isLost = item.type === "lost";
   const statusClass =
-    STATUS_STYLE[item.status] ?? "bg-slate-900/85 text-slate-200 border-white/[0.12]";
+    STATUS_STYLE[item.status] ??
+    "bg-[var(--card)] text-[var(--muted)] border-[var(--border)]";
 
   const chips = [item.color, item.brand]
     .map((v) => v?.trim())
@@ -35,50 +41,55 @@ export function ItemCard({ item }: { item: PublicItem }) {
   return (
     <Link
       href={`/case/${item.id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1526]/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:shadow-lg"
+      className="sleuth-card sleuth-card-hover group flex h-full flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
     >
-      <div className="relative w-full overflow-hidden">
-        <ItemImage src={item.imageUrl} category={item.category} type={item.type} />
+      <div className="relative w-full overflow-hidden border-b border-[var(--border)]">
+        <ItemImage
+          src={item.imageUrl}
+          category={item.category}
+          title={item.title}
+          type={item.type}
+        />
         <span
-          className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide border backdrop-blur-sm ${
+          className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
             isLost
-              ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
-              : "bg-emerald-500/20 text-emerald-300 border-emerald-400/40"
+              ? "bg-[var(--lost-tint)] text-[var(--lost-text)]"
+              : "bg-[var(--found-tint)] text-[var(--found-text)]"
           }`}
         >
           {item.type}
         </span>
         <span
-          className={`absolute right-3 top-3 rounded-full px-2.5 py-0.5 text-xs font-medium capitalize border backdrop-blur-sm ${statusClass}`}
+          className={`absolute right-3 top-3 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${statusClass}`}
         >
-          {item.status.replace("_", " ")}
+          {formatStatusLabel(item.status)}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-4 p-4">
+      <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="space-y-2">
-          <h3 className="text-sm font-semibold text-white line-clamp-2 group-hover:text-slate-200">
+          <h3 className="text-[15px] leading-snug font-semibold text-[var(--ink)] line-clamp-2">
             {item.title}
           </h3>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300">
+          <div className="flex flex-wrap items-center gap-3 text-[13px] text-[var(--muted)]">
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+              <MapPin className="h-3.5 w-3.5 shrink-0" />
               {item.zone}
             </span>
             <span className="inline-flex items-center gap-1.5" suppressHydrationWarning>
-              <Clock className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+              <Clock className="h-3.5 w-3.5 shrink-0" />
               {formatRelativeTime(item.occurredAt)}
             </span>
           </div>
         </div>
 
         {chips.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
             {chips.map((chip) => (
               <span
                 key={chip}
-                className="rounded-lg border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-300"
+                className="rounded-[8px] bg-[#f1f5f9] px-2.5 py-1 text-[12px] font-medium text-[var(--ink)]"
               >
                 {chip}
               </span>

@@ -46,7 +46,7 @@ export function RunMatcherButton({ itemId }: { itemId: string }) {
         type="button"
         onClick={handleRun}
         disabled={loading}
-        className="inline-flex h-10 items-center gap-2 rounded-xl bg-sky-500 px-4 text-xs font-semibold text-slate-950 hover:bg-sky-400 transition-colors disabled:opacity-60 cursor-pointer"
+        className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--ink-strong)] px-4 text-xs font-semibold text-white hover:bg-[#0f172a] transition-all duration-150 disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
       >
         {loading ? (
           <>
@@ -60,7 +60,7 @@ export function RunMatcherButton({ itemId }: { itemId: string }) {
           </>
         )}
       </button>
-      {note ? <span className="text-xs text-sky-300">{note}</span> : null}
+      {note ? <span className="text-xs font-medium text-[var(--match-text)]">{note}</span> : null}
     </div>
   );
 }

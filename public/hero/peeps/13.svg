@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <path d="M22 138 C22 102, 38 86, 60 86 C82 86, 98 102, 98 138 Z" fill="#475569" stroke="#1f2933" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M48 86 Q60 95 72 86" fill="none" stroke="#f3d9a4" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="53" y="72" width="14" height="17" rx="6" fill="#c98b63" stroke="#1f2933" stroke-width="2.4"/>
+  <circle cx="38" cy="57" r="4.5" fill="#c98b63" stroke="#1f2933" stroke-width="2.2"/>
+  <circle cx="82" cy="57" r="4.5" fill="#c98b63" stroke="#1f2933" stroke-width="2.2"/>
+  <ellipse cx="60" cy="56" rx="21" ry="23" fill="#c98b63" stroke="#1f2933" stroke-width="2.6"/>
+  <circle cx="51" cy="56" r="2.2" fill="#1f2933"/>
+  <circle cx="69" cy="56" r="2.2" fill="#1f2933"/>
+  <path d="M58 56 L57 62 L61 62" fill="none" stroke="#1f2933" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M53 67 Q60 72 67 67" fill="none" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round"/>
+  
+  
+  <path d="M34 74 C31 32, 46 22, 60 22 C74 22, 89 32, 86 74 C80 68, 79 48, 77 44 C67 38, 53 38, 43 44 C41 48, 40 68, 34 74 Z" fill="#3b2f2f" stroke="#1f2933" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>

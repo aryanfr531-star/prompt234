@@ -17,13 +17,16 @@ export async function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#070c18]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[rgba(251,249,244,0.8)] backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap md:flex-nowrap md:h-16 items-center justify-between gap-3 px-4 py-3 md:py-0 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.08] text-sm font-bold text-white">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 shrink-0 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
+        >
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--ink-strong)] text-sm font-bold text-white shadow-sm">
             SL
           </div>
-          <span className="text-sm font-bold tracking-tight text-white group-hover:text-slate-200 transition-colors">
+          <span className="text-sm font-bold tracking-tight text-[var(--ink)] transition-colors duration-150 group-hover:text-[var(--ink-strong)]">
             SLEUTH
           </span>
         </Link>

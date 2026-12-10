@@ -5,13 +5,13 @@ import {
   PackageCheck,
   Sparkles,
   ShieldCheck,
-  Search,
-  CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 import { db } from "@/lib/db";
 import { toPublicItem } from "@/lib/serializers";
 import { ItemCard } from "@/components/ItemCard";
-import { HeroSection } from "@/components/HeroSection";
+import { SleuthCrowdHero } from "@/components/ui/sleuth-crowd-hero";
+import { RunDemoButton } from "@/components/RunDemoButton";
 import { CampusRadar } from "@/components/CampusRadar";
 
 async function DashboardContent() {
@@ -40,32 +40,28 @@ async function DashboardContent() {
       value: lostCount,
       subtext: "open reports",
       icon: ShieldAlert,
-      accent: "text-amber-400",
-      iconBg: "bg-amber-500/15 text-amber-400",
+      iconTone: "bg-[var(--lost-tint)] text-[var(--lost-text)]",
     },
     {
       label: "Found Reports",
       value: foundCount,
       subtext: "logged on campus",
       icon: PackageCheck,
-      accent: "text-emerald-400",
-      iconBg: "bg-emerald-500/15 text-emerald-400",
+      iconTone: "bg-[var(--found-tint)] text-[var(--found-text)]",
     },
     {
       label: "AI Matches",
       value: matchCount,
       subtext: "awaiting owner proof",
       icon: Sparkles,
-      accent: "text-sky-400",
-      iconBg: "bg-sky-500/15 text-sky-400",
+      iconTone: "bg-[var(--match-tint)] text-[var(--match-text)]",
     },
     {
       label: "Recovered",
       value: verifiedCount,
       subtext: "verified & returned",
       icon: ShieldCheck,
-      accent: "text-violet-400",
-      iconBg: "bg-violet-500/15 text-violet-400",
+      iconTone: "bg-[var(--recovered-tint)] text-[var(--recovered-text)]",
     },
   ];
 
@@ -73,7 +69,11 @@ async function DashboardContent() {
 
   return (
     <div className="space-y-8">
-      <HeroSection />
+      <div className="relative left-1/2 w-screen -translate-x-1/2 -mt-8">
+        <SleuthCrowdHero />
+      </div>
+
+      <RunDemoButton />
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => {
@@ -81,46 +81,45 @@ async function DashboardContent() {
           return (
             <div
               key={stat.label}
-              className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/90 p-4 space-y-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/20"
+              className="sleuth-card sleuth-card-hover flex h-full flex-col justify-between p-5 space-y-3"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-300">{stat.label}</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[13px] font-medium text-[var(--muted)]">
+                  {stat.label}
+                </span>
                 <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-xl ${stat.iconBg}`}
+                  className={`flex h-8 w-8 items-center justify-center rounded-xl ${stat.iconTone}`}
                 >
                   <Icon className="h-4 w-4" />
                 </span>
               </div>
-              <p className={`text-2xl font-bold ${stat.accent}`}>{stat.value}</p>
-              <p className="text-xs text-slate-400">{stat.subtext}</p>
+              <p className="text-[32px] leading-tight font-semibold text-[var(--ink)]">
+                {stat.value}
+              </p>
+              <p className="text-[13px] text-[var(--muted)]">{stat.subtext}</p>
             </div>
           );
         })}
       </section>
 
-      <CampusRadar zoneCounts={zoneCounts} />
-
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-slate-300" />
-            <h2 className="text-sm font-semibold text-white">
-              Recent Campus Case Files
-            </h2>
-          </div>
+          <h2 className="text-[15px] font-semibold text-[var(--ink)]">
+            Recent cases
+          </h2>
           <Link
             href="/items"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-150 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
           >
-            <Search className="h-3.5 w-3.5" />
             View All Items
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         {publicRecent.length === 0 ? (
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/70 p-8 text-center text-sm text-slate-300">
-            No items in database yet. Click <strong>Run Demo</strong> above to load the campus
-            demo dataset.
+          <div className="sleuth-card p-8 text-center text-sm text-[var(--muted)]">
+            No items in database yet. Click <strong className="text-[var(--ink)]">Run Demo</strong>{" "}
+            above to load the campus demo dataset.
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -130,6 +129,8 @@ async function DashboardContent() {
           </div>
         )}
       </section>
+
+      <CampusRadar zoneCounts={zoneCounts} />
     </div>
   );
 }
@@ -138,7 +139,7 @@ export default function HomePage() {
   return (
     <Suspense
       fallback={
-        <div className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/60 p-8 text-sm text-slate-300">
+        <div className="sleuth-card p-8 text-sm text-[var(--muted)]">
           Loading Sleuth detective board...
         </div>
       }

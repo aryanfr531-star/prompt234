@@ -20,25 +20,42 @@ async function ItemsList({ filterType }: { filterType?: string }) {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold text-white">Campus Lost &amp; Found Board</h1>
-          <p className="text-sm text-slate-300">
+          <h1 className="text-2xl font-bold text-[var(--ink)]">
+            Campus Lost &amp; Found Board
+          </h1>
+          <p className="text-sm text-[var(--muted)]">
             Public listing — secret verification clues are locked on the server.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           {[
-            { label: "All", href: "/items", active: !filterType, tone: "border-white/20 bg-white/10 text-white" },
-            { label: "Lost", href: "/items?type=lost", active: filterType === "lost", tone: "border-amber-400/50 bg-amber-500/20 text-amber-300" },
-            { label: "Found", href: "/items?type=found", active: filterType === "found", tone: "border-emerald-400/50 bg-emerald-500/20 text-emerald-300" },
+            {
+              label: "All",
+              href: "/items",
+              active: !filterType,
+              tone: "border-[var(--border)] bg-[var(--card)] text-[var(--ink)] shadow-[var(--card-shadow)]",
+            },
+            {
+              label: "Lost",
+              href: "/items?type=lost",
+              active: filterType === "lost",
+              tone: "border-transparent bg-[var(--lost-tint)] text-[var(--lost-text)]",
+            },
+            {
+              label: "Found",
+              href: "/items?type=found",
+              active: filterType === "found",
+              tone: "border-transparent bg-[var(--found-tint)] text-[var(--found-text)]",
+            },
           ].map((tab) => (
             <Link
               key={tab.label}
               href={tab.href}
-              className={`rounded-xl px-4 py-2 text-xs font-semibold border transition-colors ${
+              className={`rounded-xl px-4 py-2 text-xs font-semibold border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20 ${
                 tab.active
                   ? tab.tone
-                  : "border-white/[0.08] bg-[#0d1526]/80 text-slate-300 hover:text-white"
+                  : "border-transparent bg-transparent text-[var(--muted)] hover:bg-[#1f2933]/[0.04] hover:text-[var(--ink)]"
               }`}
             >
               {tab.label}
@@ -48,7 +65,7 @@ async function ItemsList({ filterType }: { filterType?: string }) {
       </div>
 
       {publicItems.length === 0 ? (
-        <div className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/70 p-10 text-center text-sm text-slate-300">
+        <div className="sleuth-card p-10 text-center text-sm text-[var(--muted)]">
           No matching reports found.
         </div>
       ) : (
@@ -70,7 +87,7 @@ export default async function ItemsPage({
   return (
     <Suspense
       fallback={
-        <div className="rounded-2xl border border-white/[0.08] bg-[#0d1526]/60 p-8 text-sm text-slate-300">
+        <div className="sleuth-card p-8 text-sm text-[var(--muted)]">
           Loading campus items...
         </div>
       }

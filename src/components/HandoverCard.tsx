@@ -50,45 +50,51 @@ export function HandoverCard({
   }
 
   return (
-    <div className="rounded-2xl border border-violet-400/35 bg-violet-500/10 p-4 space-y-4">
+    <div className="rounded-2xl border border-[#6d28d9]/20 bg-[var(--recovered-tint)] p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-violet-300" />
-          <span className="text-xs font-semibold uppercase tracking-wide text-violet-200">
+          <CheckCircle2 className="h-4 w-4 text-[var(--recovered-text)]" />
+          <span className="text-xs font-semibold uppercase tracking-wide text-[var(--recovered-text)]">
             Courier Handover Dispatch
           </span>
         </div>
         <div className="flex items-center gap-4 text-xs">
-          <Link href="/notifications" className="inline-flex items-center gap-1 text-slate-200 hover:text-white">
+          <Link
+            href="/notifications"
+            className="inline-flex items-center gap-1 font-medium text-[var(--ink)] hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
+          >
             <Bell className="h-3.5 w-3.5" /> Alerts
           </Link>
-          <Link href="/outbox" className="inline-flex items-center gap-1 text-sky-300 hover:text-sky-200">
+          <Link
+            href="/outbox"
+            className="inline-flex items-center gap-1 font-medium text-[var(--match-text)] hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
+          >
             <Mail className="h-3.5 w-3.5" /> Outbox
           </Link>
         </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 text-xs">
-        <div className="rounded-xl border border-white/[0.08] bg-[#0d1526]/90 p-3 space-y-1">
-          <span className="flex items-center gap-1.5 text-slate-400">
-            <MapPin className="h-3.5 w-3.5 text-slate-300" /> Suggested Handover Desk
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-1">
+          <span className="flex items-center gap-1.5 text-[var(--muted)]">
+            <MapPin className="h-3.5 w-3.5" /> Suggested Handover Desk
           </span>
-          <span className="block text-sm font-semibold text-white">
+          <span className="block text-sm font-semibold text-[var(--ink)]">
             {handoverZone ?? "Central Library Help Counter"}
           </span>
         </div>
-        <div className="rounded-xl border border-white/[0.08] bg-[#0d1526]/90 p-3 space-y-1">
-          <span className="flex items-center gap-1.5 text-slate-400">
-            <KeyRound className="h-3.5 w-3.5 text-violet-300" /> Pickup Code
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-1">
+          <span className="flex items-center gap-1.5 text-[var(--muted)]">
+            <KeyRound className="h-3.5 w-3.5 text-[var(--recovered-text)]" /> Pickup Code
           </span>
-          <span className="block text-sm font-bold tracking-wider text-violet-200">
+          <span className="block text-sm font-bold tracking-wider text-[var(--recovered-text)]">
             {pickupCode ?? "PENDING"}
           </span>
         </div>
       </div>
 
       {error ? (
-        <p className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+        <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
           {error}
         </p>
       ) : null}
@@ -100,13 +106,13 @@ export function HandoverCard({
             value={codeInput}
             onChange={(e) => setCodeInput(e.target.value)}
             placeholder="Confirm pickup code"
-            className="h-10 w-40 rounded-xl border border-white/[0.12] bg-slate-950/80 px-3 text-xs text-white focus:border-violet-400 focus:outline-none"
+            className="sleuth-input h-10 w-40 px-3 text-xs"
           />
           <button
             type="button"
             disabled={loading}
             onClick={() => advance("handed_over")}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-violet-500 px-4 text-xs font-semibold text-white hover:bg-violet-400 transition-colors disabled:opacity-60 cursor-pointer"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--ink-strong)] px-4 text-xs font-semibold text-white hover:bg-[#0f172a] transition-all duration-150 disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
           >
             {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <PackageCheck className="h-3.5 w-3.5" />}
             Mark Handed Over
@@ -114,21 +120,21 @@ export function HandoverCard({
         </div>
       ) : status === "handed_over" ? (
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span className="text-xs text-slate-200 font-medium">
+          <span className="text-xs text-[var(--ink)] font-medium">
             Item handed over. Confirm receipt to close the case.
           </span>
           <button
             type="button"
             disabled={loading}
             onClick={() => advance("closed")}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-violet-500 px-4 text-xs font-semibold text-white hover:bg-violet-400 transition-colors disabled:opacity-60 cursor-pointer"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--ink-strong)] px-4 text-xs font-semibold text-white hover:bg-[#0f172a] transition-all duration-150 disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e293b]/20"
           >
             {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
             Confirm Received &amp; Close
           </button>
         </div>
       ) : status === "closed" ? (
-        <div className="rounded-xl border border-violet-400/30 bg-violet-500/15 px-3 py-2 text-xs font-semibold text-violet-200">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs font-semibold text-[var(--recovered-text)]">
           Case Closed — Item safely recovered and logged.
         </div>
       ) : null}
