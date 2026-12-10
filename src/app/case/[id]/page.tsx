@@ -1,9 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, MapPin, Clock, Lock, FileText } from "lucide-react";
+import { ArrowLeft, MapPin, Clock, Lock, FileText, Sparkles } from "lucide-react";
 import { db } from "@/lib/db";
 import { toPublicItem } from "@/lib/serializers";
+import { RunMatcherButton } from "@/components/RunMatcherButton";
+import { MatchCard } from "@/components/MatchCard";
+
+const AGENT_BADGE: Record<string, string> = {
+  SCOUT: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+  MATCHER: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+  INTERROGATOR: "bg-purple-500/15 text-purple-300 border-purple-500/30",
+  COURIER: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+  SYSTEM: "bg-slate-800 text-slate-300 border-slate-700",
+};
 
 async function CaseFileContent({ id }: { id: string }) {
   const item = await db.item.findUnique({
@@ -11,6 +21,18 @@ async function CaseFileContent({ id }: { id: string }) {
     include: {
       reporter: { select: { id: true, name: true } },
       events: { orderBy: { createdAt: "asc" } },
+      lostMatches: {
+        orderBy: { totalScore: "desc" },
+        include: {
+          foundItem: { include: { reporter: { select: { id: true, name: true } } } },
+        },
+      },
+      foundMatches: {
+        orderBy: { totalScore: "desc" },
+        include: {
+          lostItem: { include: { reporter: { select: { id: true, name: true } } } },
+        },
+      },
     },
   });
 
@@ -20,6 +42,31 @@ async function CaseFileContent({ id }: { id: string }) {
 
   // Strip hiddenDetails immediately before rendering
   const publicItem = toPublicItem(item);
+
+  const matchCards = [
+    ...item.lostMatches.map((m) => ({
+      matchId: m.id,
+      totalScore: m.totalScore,
+      attrScore: m.attrScore,
+      textScore: m.textScore,
+      timeScore: m.timeScore,
+      locationScore: m.locationScore,
+      explanation: m.explanation,
+      status: m.status,
+      candidate: toPublicItem(m.foundItem),
+    })),
+    ...item.foundMatches.map((m) => ({
+      matchId: m.id,
+      totalScore: m.totalScore,
+      attrScore: m.attrScore,
+      textScore: m.textScore,
+      timeScore: m.timeScore,
+      locationScore: m.locationScore,
+      explanation: m.explanation,
+      status: m.status,
+      candidate: toPublicItem(m.lostItem),
+    })),
+  ].sort((a, b) => b.totalScore - a.totalScore);
 
   return (
     <div className="space-y-6">
@@ -108,11 +155,31 @@ async function CaseFileContent({ id }: { id: string }) {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-6 text-sm text-slate-400">
-            <strong className="text-slate-200">Matches &amp; Ownership Verification:</strong>{" "}
-            Matcher scorecards (M3) and Interrogator 3-question verification chat (M4) will appear
-            here.
-          </div>
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-amber-400" />
+                <h2 className="text-lg font-semibold text-slate-100">
+                  AI Match Candidates ({matchCards.length})
+                </h2>
+              </div>
+              <RunMatcherButton itemId={publicItem.id} />
+            </div>
+
+            {matchCards.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-6 text-sm text-slate-400">
+                No matches scored above threshold yet. Click{" "}
+                <strong className="text-amber-300">Run Matcher AI</strong> above to compare this
+                case against all open {publicItem.type === "lost" ? "found" : "lost"} items.
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {matchCards.map((card) => (
+                  <MatchCard key={card.matchId} {...card} />
+                ))}
+              </div>
+            )}
+          </section>
         </div>
 
         <aside className="rounded-2xl border border-slate-800 bg-[#0d1526]/90 p-5 space-y-4 h-fit">
@@ -127,22 +194,35 @@ async function CaseFileContent({ id }: { id: string }) {
             <p className="text-xs text-slate-400">No agent events logged yet.</p>
           ) : (
             <ol className="space-y-4">
-              {item.events.map((ev) => (
-                <li key={ev.id} className="relative pl-4 border-l border-amber-500/40 space-y-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-300">
-                      {ev.agent}
-                    </span>
-                    <span className="text-[10px] text-slate-500">
-                      {new Date(ev.createdAt).toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">{ev.summary}</p>
-                </li>
-              ))}
+              {item.events.map((ev) => {
+                const isRejected = ev.action === "CANDIDATE_REJECTED";
+                const badgeCls = isRejected
+                  ? "bg-rose-500/15 text-rose-300 border-rose-500/40"
+                  : AGENT_BADGE[ev.agent] ?? AGENT_BADGE.SYSTEM;
+                return (
+                  <li
+                    key={ev.id}
+                    className={`relative pl-4 border-l space-y-1 ${
+                      isRejected ? "border-rose-500/40" : "border-amber-500/40"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold ${badgeCls}`}
+                      >
+                        {ev.agent} {isRejected ? "• DECOY REJECTED" : ""}
+                      </span>
+                      <span className="text-[10px] text-slate-500">
+                        {new Date(ev.createdAt).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed">{ev.summary}</p>
+                  </li>
+                );
+              })}
             </ol>
           )}
         </aside>

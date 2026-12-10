@@ -5,6 +5,7 @@ import { saveUploadedImage } from "@/lib/uploads";
 import { toPublicItem } from "@/lib/serializers";
 import { ZONE_NAMES } from "@/lib/campus";
 import { runScoutAgent } from "@/agents/scout";
+import { runMatcherAgent } from "@/agents/matcher";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -117,12 +118,22 @@ export async function POST(request: Request) {
       },
     });
 
+    // Automatically trigger MATCHER on the new item (non-blocking if anything warns)
+    let matchesFound = 0;
+    try {
+      const matchReport = await runMatcherAgent(created.id);
+      matchesFound = matchReport.matchesCreated.length;
+    } catch (matchErr) {
+      console.warn("[Sleuth] Matcher post-intake error:", matchErr);
+    }
+
     return NextResponse.json(
       {
         item: toPublicItem(created),
         scoutMeta: {
           hiddenCluesLocked: scout.hiddenDetails.length,
           usedFallback: scout.usedFallback,
+          matchesFound,
         },
       },
       { status: 201 }
