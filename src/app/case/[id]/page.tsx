@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { toPublicItem } from "@/lib/serializers";
 import { RunMatcherButton } from "@/components/RunMatcherButton";
 import { MatchCard } from "@/components/MatchCard";
+import { StatusTracker } from "@/components/StatusTracker";
 
 const AGENT_BADGE: Record<string, string> = {
   SCOUT: "bg-sky-500/15 text-sky-300 border-sky-500/30",
@@ -66,6 +67,22 @@ async function CaseFileContent({ id }: { id: string }) {
       reasoning: a.reasoning,
     }));
 
+  const matchIds = [
+    ...item.lostMatches.map((m) => m.id),
+    ...item.foundMatches.map((m) => m.id),
+  ];
+
+  // Fetch events logged directly on this item OR on any match involving this item
+  const timelineEvents = await db.caseEvent.findMany({
+    where: {
+      OR: [
+        { itemId: item.id },
+        ...(matchIds.length > 0 ? [{ matchId: { in: matchIds } }] : []),
+      ],
+    },
+    orderBy: { createdAt: "asc" },
+  });
+
   const matchCards = [
     ...item.lostMatches.map((m) => ({
       matchId: m.id,
@@ -76,6 +93,8 @@ async function CaseFileContent({ id }: { id: string }) {
       locationScore: m.locationScore,
       explanation: m.explanation,
       status: m.status,
+      pickupCode: m.pickupCode,
+      handoverZone: m.handoverZone,
       candidate: toPublicItem(m.foundItem),
       attempts: mapAttempts(m.attempts),
     })),
@@ -88,6 +107,8 @@ async function CaseFileContent({ id }: { id: string }) {
       locationScore: m.locationScore,
       explanation: m.explanation,
       status: m.status,
+      pickupCode: m.pickupCode,
+      handoverZone: m.handoverZone,
       candidate: toPublicItem(m.lostItem),
       attempts: mapAttempts(m.attempts),
     })),
@@ -101,6 +122,8 @@ async function CaseFileContent({ id }: { id: string }) {
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Items Board
       </Link>
+
+      <StatusTracker status={publicItem.status} />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">
@@ -215,11 +238,11 @@ async function CaseFileContent({ id }: { id: string }) {
             </h2>
           </div>
 
-          {item.events.length === 0 ? (
+          {timelineEvents.length === 0 ? (
             <p className="text-xs text-slate-400">No agent events logged yet.</p>
           ) : (
             <ol className="space-y-4">
-              {item.events.map((ev) => {
+              {timelineEvents.map((ev) => {
                 const isRejected = ev.action === "CANDIDATE_REJECTED";
                 const badgeCls = isRejected
                   ? "bg-rose-500/15 text-rose-300 border-rose-500/40"

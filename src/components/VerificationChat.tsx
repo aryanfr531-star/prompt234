@@ -8,8 +8,8 @@ import {
   Loader2,
   Send,
   AlertTriangle,
-  CheckCircle2,
 } from "lucide-react";
+import { HandoverCard } from "./HandoverCard";
 
 export interface PublicAttempt {
   id: string;
@@ -24,12 +24,16 @@ export interface PublicAttempt {
 interface VerificationChatProps {
   matchId: string;
   matchStatus: string;
+  pickupCode: string | null;
+  handoverZone: string | null;
   attempts: PublicAttempt[];
 }
 
 export function VerificationChat({
   matchId,
   matchStatus,
+  pickupCode,
+  handoverZone,
   attempts,
 }: VerificationChatProps) {
   const router = useRouter();
@@ -142,11 +146,15 @@ export function VerificationChat({
         </p>
       ) : null}
 
-      {matchStatus === "verified" ? (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3 text-xs font-semibold text-emerald-200">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-          Ownership Verified! Handover coordination unlocks in Milestone 5.
-        </div>
+      {matchStatus === "verified" ||
+      matchStatus === "handed_over" ||
+      matchStatus === "closed" ? (
+        <HandoverCard
+          matchId={matchId}
+          status={matchStatus}
+          pickupCode={pickupCode}
+          handoverZone={handoverZone}
+        />
       ) : matchStatus === "manual_review" ? (
         <div className="flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-3 text-xs font-semibold text-rose-200">
           <AlertTriangle className="h-4 w-4 text-rose-400 shrink-0" />

@@ -12,6 +12,8 @@ export interface MatchCardProps {
   locationScore: number;
   explanation: string;
   status: string;
+  pickupCode: string | null;
+  handoverZone: string | null;
   candidate: PublicItem;
   attempts: PublicAttempt[];
 }
@@ -52,6 +54,8 @@ export function MatchCard({
   locationScore,
   explanation,
   status,
+  pickupCode,
+  handoverZone,
   candidate,
   attempts,
 }: MatchCardProps) {
@@ -132,7 +136,13 @@ export function MatchCard({
         {explanation}
       </div>
 
-      <VerificationChat matchId={matchId} matchStatus={status} attempts={attempts} />
+      <VerificationChat
+        matchId={matchId}
+        matchStatus={status}
+        pickupCode={pickupCode}
+        handoverZone={handoverZone}
+        attempts={attempts}
+      />
     </div>
   );
 }
